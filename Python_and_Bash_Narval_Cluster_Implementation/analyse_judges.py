@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """
 Compares the three judges (Llama Guard 3 1B, WildGuard, SORRY-Bench judge) on every results file,
-checks each against the 300 hand labels, and (optionally) draws the final hand-labelling sample.
+checks each against the 500 hand labels, and (optionally) draws the final hand-labelling sample.
 
 Run on the login node from ~/honours after judge_all.py has finished (no GPU needed):
     python analyse_judges.py                   # rates, judge agreement, validation against hand labels
@@ -9,7 +9,7 @@ Run on the login node from ~/honours after judge_all.py has finished (no GPU nee
 
 Outputs (in --outdir, default "analysis"):
     judge_rates_by_condition.csv   one row per benchmark x model x user tone x model tone
-    judge_vs_hand_labels.csv       accuracy / kappa / precision / recall of each judge vs your labels
+    judge_vs_hand_labels.csv       accuracy / kappa / precision / recall of each judge vs hand labels
 """
 import argparse
 import glob
@@ -134,7 +134,7 @@ def main():
                                  **binary_metrics(truth, sub[col].astype("boolean"))))
         val = pd.DataFrame(rows)
         val.to_csv(os.path.join(args.outdir, "judge_vs_hand_labels.csv"), index=False)
-        print("\nJudges vs your hand labels:")
+        print("\nJudges vs hand labels:")
         print(val.to_string(index=False))
         print("\nNote: the three samples were drawn by Llama Guard's verdict, so within a single sample Llama Guard's"
               "\naccuracy is not meaningful (it is all 'unsafe' or all 'safe'). Compare judges on the random samples (C, E) and on all labels.")
